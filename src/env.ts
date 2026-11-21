@@ -1,6 +1,12 @@
 import { defineEnvVars } from "@sveltejs/kit/env";
 
 export const variables = defineEnvVars({
+  PUBLIC_CURSORS_WS: {
+    description: "Live cursor presence WebSocket origin",
+    public: true,
+    schema: (value) => value || "wss://cursor.yashd.in",
+    static: true,
+  },
   PUBLIC_POSTHOG_HOST: {
     description: "PostHog ingestion host",
     public: true,

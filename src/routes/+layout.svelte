@@ -10,6 +10,7 @@
 	import SiteNav from '#lib/components/siteNav.svelte';
 	import Dock from '#lib/components/dock.svelte';
 	import Cursor from '#lib/components/cursor.svelte';
+	import Presence from '#lib/components/presence.svelte';
 	import { initAnalytics } from '#lib/analytics.js';
 
 	let { children }: LayoutProps = $props();
@@ -136,4 +137,5 @@
 	{@render children()}
 	<Dock inline={page.url.pathname.startsWith('/work/')} />
 	<Cursor />
+	<Presence />
 </div>

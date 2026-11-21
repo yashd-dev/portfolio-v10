@@ -1,0 +1,16 @@
+name = "yashd-cursors"
+main = "src/index.ts"
+compatibility_date = "2026-11-21"
+
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "CURSOR_ROOM"
+class_name = "CursorRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CursorRoom"]
+
+routes = [{ pattern = "cursor.yashd.in", custom_domain = true }]
