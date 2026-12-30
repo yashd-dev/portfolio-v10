@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 
+import DiagramZoom, { useDiagramZoom } from "./DiagramZoom";
+
 // Adapted from the toobajatoi.com/livedin interactive journey map: data-driven via props.
 export interface JourneyRole {
   id: string;
@@ -10,8 +12,6 @@ export interface JourneyRole {
   emotion: number[];
   rows: { label: string; cells: string[] }[];
 }
-
-const ZOOM_STEPS = [0.75, 0.9, 1, 1.15, 1.35, 1.6];
 
 interface Pt {
   x: number;
@@ -106,18 +106,7 @@ export default function JourneyMap({
 }) {
   const [roleId, setRoleId] = useState(roles[0].id);
   const [stage, setStage] = useState<number | null>(null);
-  const [zoomIdx, setZoomIdx] = useState(() => {
-    const i = ZOOM_STEPS.indexOf(1);
-    return i === -1 ? 2 : i;
-  });
-  const zoom = {
-    canIn: zoomIdx < ZOOM_STEPS.length - 1,
-    canOut: zoomIdx > 0,
-    in: () => setZoomIdx((i) => Math.min(ZOOM_STEPS.length - 1, i + 1)),
-    out: () => setZoomIdx((i) => Math.max(0, i - 1)),
-    percent: Math.round(ZOOM_STEPS[zoomIdx] * 100),
-    value: ZOOM_STEPS[zoomIdx],
-  };
+  const zoom = useDiagramZoom();
   const role = roles.find((r) => r.id === roleId) ?? roles[0];
   const curve = useMemo(() => {
     const step = 1000 / role.emotion.length;
@@ -129,7 +118,7 @@ export default function JourneyMap({
   }, [role]);
 
   return (
-    <figure className="case-interactive case-journey relative my-3 w-full text-left max-[640px]:mb-4 lg:-ml-24 lg:w-[calc(100%+12rem)] lg:max-w-none">
+    <figure className="case-interactive case-journey relative my-3 w-full text-left max-[640px]:mb-4 lg:-ml-24 lg:w-[calc(100%+12rem)] lg:max-w-none xl:-ml-36 xl:w-[calc(100%+18rem)]">
       <div className="case-interactive__bar flex flex-wrap items-center justify-between gap-3 max-[640px]:flex-col max-[640px]:items-stretch max-[640px]:gap-[0.85rem]">
         <span />
         <div className="case-interactive__controls flex flex-wrap items-center gap-2 max-[640px]:w-full max-[640px]:flex-col max-[640px]:items-stretch max-[640px]:gap-[0.65rem]">
@@ -161,28 +150,8 @@ export default function JourneyMap({
               ))}
             </div>
           ) : null}
-          <div className="case-zoom inline-flex items-center gap-1 rounded-[999px] border border-[#00000014] bg-[#f5f5f7] px-[0.35rem] py-[0.2rem] max-[640px]:hidden">
-            <button
-              type="button"
-              onClick={zoom.out}
-              disabled={!zoom.canOut}
-              aria-label="Zoom out"
-              className="size-9 cursor-pointer rounded-[999px] border-none text-[16px] leading-none text-[#444] hover:not-disabled:bg-white hover:not-disabled:text-[#111] disabled:cursor-default disabled:opacity-30"
-            >
-              −
-            </button>
-            <span className="text-soft min-w-12 text-center text-[12px] font-medium tabular-nums">
-              {zoom.percent}%
-            </span>
-            <button
-              type="button"
-              onClick={zoom.in}
-              disabled={!zoom.canIn}
-              aria-label="Zoom in"
-              className="size-9 cursor-pointer rounded-[999px] border-none text-[16px] leading-none text-[#444] hover:not-disabled:bg-white hover:not-disabled:text-[#111] disabled:cursor-default disabled:opacity-30"
-            >
-              +
-            </button>
+          <div className="hidden lg:block">
+            <DiagramZoom zoom={zoom} />
           </div>
         </div>
       </div>
@@ -193,11 +162,15 @@ export default function JourneyMap({
         tabIndex={0}
         role="region"
         aria-label="Journey map, scroll horizontally when zoomed"
-        className="case-interactive__scroll case-journey__desktop mt-4 overflow-x-auto overscroll-x-contain max-[640px]:hidden"
+        className="case-interactive__scroll case-journey__desktop mt-4 hidden overflow-x-auto overscroll-x-contain lg:block"
+        data-lenis-prevent=""
       >
         <div
-          className="case-journey__inner mx-auto w-full min-w-[56em]"
-          style={{ fontSize: `${13 * zoom.value}px` }}
+          className="case-journey__inner min-w-0"
+          style={{
+            fontSize: `${13 * zoom.value}px`,
+            width: `${zoom.percent}%`,
+          }}
         >
           <Curve
             points={curve.points}
@@ -255,7 +228,7 @@ export default function JourneyMap({
           </table>
         </div>
       </div>
-      <div className="case-journey__mobile hidden max-[640px]:mt-4 max-[640px]:block max-[640px]:pb-2">
+      <div className="case-journey__mobile mt-4 block pb-2 lg:hidden">
         <ol className="case-journey__stages m-0 grid list-none! gap-[0.85rem] pl-0!">
           {role.stages.map((sName, i) => (
             <li
@@ -285,7 +258,7 @@ export default function JourneyMap({
         </ol>
       </div>
       {caption ? (
-        <figcaption className="case-media__caption mt-4 hidden pb-1 text-center text-[13px]/[1.55] sm:block">
+        <figcaption className="case-media__caption mt-4 pb-1 text-center text-[13px]/[1.55]">
           {caption}
         </figcaption>
       ) : null}

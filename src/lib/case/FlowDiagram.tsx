@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 
+import DiagramZoom, { useDiagramZoom } from "./DiagramZoom";
+
 // Ported from the toobajatoi.com/livedin interactive user-flow figure; nodes/edges come in as props.
 export interface FlowNode {
   id: string;
@@ -44,49 +46,6 @@ const TONES: Record<string, string> = {
   no: "#E0736A",
   yes: "#2E9E57",
 };
-
-const ZOOM_STEPS = [0.75, 0.9, 1, 1.15, 1.35, 1.6];
-
-const useZoom = (initial = 1) => {
-  const [i, setI] = useState(() => {
-    const found = ZOOM_STEPS.indexOf(initial);
-    return found === -1 ? 2 : found;
-  });
-  return {
-    canIn: i < ZOOM_STEPS.length - 1,
-    canOut: i > 0,
-    in: () => setI((v) => Math.min(ZOOM_STEPS.length - 1, v + 1)),
-    out: () => setI((v) => Math.max(0, v - 1)),
-    percent: Math.round(ZOOM_STEPS[i] * 100),
-    zoom: ZOOM_STEPS[i],
-  };
-};
-
-const ZoomControl = ({ zoom }: { zoom: ReturnType<typeof useZoom> }) => (
-  <div className="case-zoom inline-flex items-center gap-1 rounded-[999px] border border-[#00000014] bg-[#f5f5f7] px-[0.35rem] py-[0.2rem]">
-    <button
-      type="button"
-      onClick={zoom.out}
-      disabled={!zoom.canOut}
-      aria-label="Zoom out"
-      className="size-9 cursor-pointer rounded-[999px] border-none text-[16px] leading-none text-[#444] hover:not-disabled:bg-white hover:not-disabled:text-[#111] disabled:cursor-default disabled:opacity-30"
-    >
-      −
-    </button>
-    <span className="text-soft min-w-12 text-center text-[12px] font-medium tabular-nums">
-      {zoom.percent}%
-    </span>
-    <button
-      type="button"
-      onClick={zoom.in}
-      disabled={!zoom.canIn}
-      aria-label="Zoom in"
-      className="size-9 cursor-pointer rounded-[999px] border-none text-[16px] leading-none text-[#444] hover:not-disabled:bg-white hover:not-disabled:text-[#111] disabled:cursor-default disabled:opacity-30"
-    >
-      +
-    </button>
-  </div>
-);
 
 const wrapLabel = (label: string, max: number) => {
   const words = label.split(" ");
@@ -217,7 +176,7 @@ export default function FlowDiagram({
   view?: { width: number; height: number };
   caption?: string;
 }) {
-  const zoom = useZoom(1);
+  const zoom = useDiagramZoom();
   const [selected, setSelected] = useState<string | null>(null);
   const byId = useMemo(
     () => Object.fromEntries(nodes.map((n) => [n.id, n])),
@@ -234,19 +193,19 @@ export default function FlowDiagram({
         );
 
   return (
-    <figure className="case-interactive case-flow relative my-3 w-full text-left max-[640px]:mb-4 lg:-ml-24 lg:w-[calc(100%+12rem)] lg:max-w-none">
-      <div className="case-interactive__bar hidden flex-wrap items-center justify-between gap-3 sm:flex">
-        <span />
-        <div className="case-interactive__controls flex flex-wrap items-center gap-2">
-          <ZoomControl zoom={zoom} />
+    <figure className="case-interactive case-flow border-rule relative my-3 w-full rounded-xl border bg-white text-left lg:-ml-24 lg:w-[calc(100%+12rem)] lg:max-w-none xl:-ml-36 xl:w-[calc(100%+18rem)]">
+      <div className="border-rule flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-5">
+        <p className="case-flow__title m-0 text-[15px] font-medium">{title}</p>
+        <div className="hidden lg:block">
+          <DiagramZoom zoom={zoom} />
         </div>
       </div>
-      <p className="case-flow__title mt-4 text-[16px] font-medium">{title}</p>
       <div
         tabIndex={0}
         role="region"
-        aria-label="User flow, scroll horizontally"
-        className="case-interactive__scroll case-flow__scroll mt-4 hidden overflow-x-auto overscroll-x-contain sm:block"
+        aria-label="User flow diagram; scroll horizontally when enlarged"
+        className="case-interactive__scroll case-flow__scroll hidden overflow-x-auto overscroll-x-contain px-3 py-3 lg:block"
+        data-lenis-prevent=""
       >
         <svg
           className="case-flow__canvas block shrink-0"
@@ -256,7 +215,7 @@ export default function FlowDiagram({
           style={{
             height: "auto",
             maxWidth: "none",
-            width: `${view.width * zoom.zoom}px`,
+            width: `${zoom.percent}%`,
           }}
         >
           <defs>
@@ -327,7 +286,7 @@ export default function FlowDiagram({
             const style = KINDS[n.kind];
             const lines = wrapLabel(n.label, n.kind === "decision" ? 12 : 16);
             const cx = n.x + n.w / 2;
-            const ty = n.y + n.h / 2 - ((lines.length - 1) * 13) / 2 + 4;
+            const ty = n.y + n.h / 2 - ((lines.length - 1) * 16) / 2 + 5;
             return (
               <g
                 key={n.id}
@@ -347,12 +306,12 @@ export default function FlowDiagram({
                 <NodeShape n={n} selected={selected === n.id} style={style} />
                 <text
                   textAnchor="middle"
-                  fontSize="12"
+                  fontSize="15"
                   fontWeight="600"
                   fill={style.text}
                 >
                   {lines.map((line, li) => (
-                    <tspan key={li} x={cx} y={ty + li * 13}>
+                    <tspan key={li} x={cx} y={ty + li * 16}>
                       {line}
                     </tspan>
                   ))}
@@ -362,7 +321,7 @@ export default function FlowDiagram({
           })}
         </svg>
       </div>
-      <ol className="mt-4 grid list-none! gap-3 pl-0! sm:hidden">
+      <ol className="m-0 grid list-none! gap-3 px-3 py-3 pl-3! lg:hidden">
         {nodes.map((node) => (
           <li
             key={node.id}
@@ -387,18 +346,18 @@ export default function FlowDiagram({
           </li>
         ))}
       </ol>
-      <p className="case-flow__note mt-4 hidden text-[13.5px] leading-[1.6] sm:block">
+      <p className="case-flow__note border-rule text-muted m-0 hidden border-t px-4 py-3 text-[13px] leading-relaxed sm:px-5 lg:block">
         {activeNode ? (
           <>
             <strong className="font-medium">{activeNode.label}.</strong>{" "}
             {activeNode.note}
           </>
         ) : (
-          "Scroll across the diagram and tap a step to read what it does. Use + or − to zoom."
+          "Select a step to read its details. Enlarge to inspect the diagram, or choose Fit to see the entire flow."
         )}
       </p>
       {caption ? (
-        <figcaption className="case-media__caption mt-4 pb-1 text-center text-[13px]/[1.55]">
+        <figcaption className="case-media__caption border-rule m-0 border-t px-4 py-3 text-center text-[12.5px]/[1.55]">
           {caption}
         </figcaption>
       ) : null}

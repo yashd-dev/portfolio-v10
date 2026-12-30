@@ -22,52 +22,52 @@ export default function Annotate({
 }) {
   return (
     <div
-      className={`case-annotate grid gap-6${wide ? " case-annotate--wide min-[900px]:grid-cols-[minmax(0,1fr)] min-[900px]:items-start min-[900px]:gap-8" : " min-[900px]:grid-cols-[minmax(0,360px)_minmax(0,1fr)] min-[900px]:items-start min-[900px]:gap-8"}`}
+      className={`case-annotate my-2 grid items-start gap-5 ${wide ? "grid-cols-1" : "sm:grid-cols-[minmax(0,232px)_minmax(0,1fr)] sm:gap-7"}`}
     >
       <figure
-        className={`case-media my-2 mx-auto${phone ? " case-media--phone" : ""}`}
+        className={`case-media m-0 mx-auto w-full min-w-0 overflow-hidden rounded-xl ring-1 ring-neutral-200 ${phone ? "max-w-[232px]" : ""}`}
       >
         <CaseImage
-          caption={caption}
-          src={src}
           alt={alt}
-          loading="lazy"
+          caption={caption}
+          className="mx-auto block h-auto w-full max-w-full object-contain"
           decoding="async"
-          className={
-            wide
-              ? "mx-auto block h-auto w-full! max-w-full! object-contain"
-              : "mx-auto block h-auto w-full max-w-[min(100%,232px)] object-contain"
-          }
+          loading="lazy"
+          src={src}
         />
       </figure>
-      <div>
-        <ol
-          className={`case-annotate__notes m-0 flex list-none flex-col gap-[0.85rem] p-0${wide ? " min-[900px]:grid min-[900px]:grid-cols-3 min-[900px]:items-start min-[900px]:gap-4" : ""}`}
-        >
-          {notes.map((n, i) => (
+      <div className="min-w-0">
+        <ol className="case-annotate__notes divide-rule m-0 grid list-none! divide-y p-0!">
+          {notes.map((note, i) => (
             <li
-              className="case-annotate__note grid grid-cols-[auto_1fr] gap-[0.85rem] rounded-[14px] border-none p-[1rem_1.1rem] text-left"
-              key={n.title}
+              className="case-annotate__note grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-2 py-4 pr-0 pl-0! first:pt-0 last:pb-0"
+              key={note.title}
             >
-              <span className="case-annotate__index pt-[0.15rem] text-[12px] font-medium [color:var(--case-accent-text,#16a34a)]">
+              <span className="text-accent text-[12px] leading-6 font-medium tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <div>
-                <h3 className="case-annotate__title text-ink m-0 text-[15px] font-medium">
-                  {n.title}
+              <div
+                className={
+                  wide
+                    ? "grid gap-1 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.7fr)] sm:gap-4"
+                    : "min-w-0"
+                }
+              >
+                <h3 className="text-ink m-0 text-[15px] leading-6 font-medium">
+                  {note.title}
                 </h3>
-                <p className="case-annotate__body text-soft m-0 mt-[0.25rem] text-[14px] leading-[1.55]">
-                  {n.body}
+                <p className="text-soft mt-1 text-[14px] leading-relaxed">
+                  {note.body}
                 </p>
               </div>
             </li>
           ))}
         </ol>
-        {caption ? (
-          <p className="case-media__caption mt-4 pb-1 text-center text-[13px]/[1.55]">
+        {caption && (
+          <p className="case-media__caption text-muted mt-4 text-[13px] leading-relaxed">
             {caption}
           </p>
-        ) : null}
+        )}
       </div>
     </div>
   );
