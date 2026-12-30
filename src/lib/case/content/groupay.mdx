@@ -1,8 +1,10 @@
+import ScreenGallery from "../ScreenGallery";
+
 export const meta = {
   title: "GrouPay",
   eyebrow: "GrouPay · Housing society billing",
   subtitle:
-    "A clearer way for housing societies to keep track of residents, invoices and payment records.",
+    "Designing a financial workspace for housing societies, from the resident's next bill to the administrator's view across buildings.",
   role: "UI/UX design & frontend development",
   timeline: "2025",
   stack: "Figma, TypeScript, Next.js",
@@ -10,25 +12,34 @@ export const meta = {
   hero: "/work/groupay-dashboard.webp",
   heroAlt: "GrouPay society manager dashboard design",
   heroCaption:
-    "Manager overview: original interface design with illustrative data.",
+    "Manager overview: the financial health of a building, at a glance.",
   sections: [
     { id: "intro", label: "Intro" },
     { id: "overview", label: "Overview" },
-    { id: "design", label: "Design" },
+    { id: "problem", label: "The problem" },
+    { id: "roles", label: "Roles & scope" },
+    { id: "design", label: "Design system" },
+    { id: "managers", label: "Building managers" },
+    { id: "residents", label: "Residents" },
+    { id: "portfolio", label: "Portfolio managers" },
+    { id: "admin", label: "Platform administration" },
+    { id: "entry", label: "Entry points" },
+    { id: "limits", label: "Scope & tradeoffs" },
   ],
   next: { href: "/work/actually-fair", title: "Actually Fair" },
 };
 
 <Section id="overview" title="Overview">
+  <Lead>
+    When you're responsible for a building's finances, you need to know not just
+    how much money has come in, but whose payment it was.
+  </Lead>
   <P>
-    GrouPay is a billing workspace for housing societies. It brings resident
-    records, invoices and recorded payments together, with separate ledgers for
-    each society and a record of changes.
-  </P>
-  <P>
-    My contribution was the interface design and web frontend. The challenge was
-    to make day-to-day financial administration easier to navigate without
-    overwhelming managers with information.
+    GrouPay brings resident records, invoices, recorded payments and activity
+    into one billing workspace for housing societies. I worked on the product
+    interface and frontend, translating financial operations into screens a
+    manager can work through without needing to understand the underlying
+    accounting model.
   </P>
   <P>
     Made with{" "}
@@ -39,19 +50,377 @@ export const meta = {
     >
       jkartik
     </a>
-    .
+    , who worked on the backend.
+  </P>
+  <Callout title="About the designs">
+    The original interface exploration used the working name Hearth. The twenty
+    screen designs below use illustrative data and include ideas beyond the
+    initial GrouPay implementation. They are not screenshots of live financial
+    records or a claim of features in production. Open any screen to inspect it
+    at a larger size.
+  </Callout>
+  <Metrics
+    items={[
+      { value: "20", label: "Original interface screens" },
+      { value: "4", label: "Role-specific design perspectives" },
+    ]}
+  />
+</Section>
+
+<Section id="problem" title="The problem">
+  <P>
+    Housing society administration is a recurring coordination problem. A
+    resident needs to know what they owe. A manager needs to reconcile payments,
+    identify exceptions and answer questions about individual accounts. A
+    platform administrator needs to keep separate societies organized without
+    crossing the boundary between their records.
+  </P>
+  <Pullquote>
+    The overview should tell you where to look. The ledger should tell you what
+    happened.
+  </Pullquote>
+  <P>
+    The design starts from that distinction. An aggregate collection trend is
+    useful for spotting a change, but it is not a substitute for the payment
+    table underneath. A manager should be able to move from an overdue total to
+    a specific resident and then understand the record without opening a
+    different tool.
   </P>
 </Section>
 
-<Section id="design" title="Design">
+<Section id="roles" title="Roles and scope">
   <P>
-    The dashboard puts the financial overview first: collection trends, payment
-    statuses and recent activity. The compact navigation and consistent cards
-    separate the information a manager needs at a glance from the work they need
-    to act on.
+    The original application was built around isolated society ledgers and
+    role-specific access. The broader design explored four distinct views of the
+    same product. Each role has a different level of information density and a
+    different set of actions.
+  </P>
+  <Tbl
+    head={["Perspective", "Scope", "Primary question"]}
+    rows={[
+      [
+        "Resident",
+        "Own account",
+        "What do I owe, what have I paid, and what happens next?",
+      ],
+      [
+        "Building manager",
+        "One building or society",
+        "Which accounts need attention, and what needs to be recorded?",
+      ],
+      [
+        "Portfolio manager",
+        "Multiple buildings (design exploration)",
+        "Where are exceptions, and which decisions require approval?",
+      ],
+      [
+        "Platform admin",
+        "Across tenants",
+        "Which societies and administrators exist, and what access do they have?",
+      ],
+    ]}
+  />
+  <P>
+    These boundaries are visible in navigation, table columns and primary
+    actions. A role-specific screen is a way to communicate scope; the server
+    still owns authorization. Keeping that distinction was particularly
+    important for financial data belonging to different societies.
+  </P>
+</Section>
+
+<Section id="design" title="A shared visual system">
+  <Subhead>Hierarchy before decoration</Subhead>
+  <P>
+    I kept the product in light mode with a near-white canvas, quiet borders and
+    one saturated blue for primary actions. The most important numbers sit at
+    the top of the dashboard. Trend lines are secondary; text labels and payment
+    rows supply the context. The surrounding whitespace is there to distinguish
+    groups of data, not to turn every detail into its own card.
+  </P>
+  <Subhead>Reusable patterns</Subhead>
+  <P>
+    The same navigation shell, table headers, search, filters, action buttons,
+    metric cards and status treatments recur across roles. A resident profile
+    and a complaint detail page share the idea of a focused record view: context
+    at the top, a chronological trail in the centre, and the actions associated
+    with that particular record.
   </P>
   <P>
-    The illustration above shows the design direction using sample data. The
-    project records payments; online payment collection was not launched.
+    Status is expressed through a word as well as a small colour indicator.
+    Paid, pending and overdue are not simply different colours. The text makes
+    the state interpretable when scanning a dense ledger or when colour is
+    difficult to distinguish.
+  </P>
+</Section>
+
+<Section id="managers" title="The building manager's workspace">
+  <P>
+    The opening dashboard answers four immediate questions: collections,
+    occupancy, unresolved complaints and overdue charges. Its lower panels
+    explain what is underneath those numbers using recent payments, charge
+    categories and an activity feed. The time-range controls support comparison,
+    while the persistent sidebar keeps the manager in the context of one
+    building.
+  </P>
+  <Subhead>From the overview to a record</Subhead>
+  <StepRow
+    steps={[
+      "Overview",
+      "Find resident",
+      "Inspect ledger",
+      "Record or review payment",
+    ]}
+  />
+  <P>
+    The resident list prioritizes identity, flat number, rent, balance and
+    status, with search and filters for finding one account. The profile gathers
+    the ledger and account details in one place. The payment view makes
+    references, amounts, payment methods and statuses visible rather than
+    burying them in expandable rows.
+  </P>
+  <ScreenGallery
+    screens={[
+      {
+        src: "/case/groupay/02-manager-residents.webp",
+        title: "Residents",
+        description: "Searchable roster with balances and account status.",
+        width: 1600,
+        height: 1111,
+      },
+      {
+        src: "/case/groupay/03-manager-resident-profile.webp",
+        title: "Resident profile",
+        description: "An individual account, ledger and related activity.",
+        width: 1600,
+        height: 1289,
+      },
+      {
+        src: "/case/groupay/04-manager-payments.webp",
+        title: "Payments",
+        description: "A transaction list with states and methods.",
+        width: 1600,
+        height: 1111,
+      },
+    ]}
+  />
+  <Subhead>Day-to-day operations</Subhead>
+  <P>
+    I explored how adjacent operational work could share the billing workspace.
+    The complaint list is a triage surface; the detail screen makes its history
+    and next action visible. Finance, billing and settings separate
+    building-level money, the software subscription and the configuration of the
+    building itself. Each gets its own destination instead of overloading the
+    main dashboard.
+  </P>
+  <ScreenGallery
+    screens={[
+      {
+        src: "/case/groupay/05-manager-complaints.webp",
+        title: "Complaints",
+        description: "Triage requests by urgency, status and assignee.",
+        width: 1600,
+        height: 1111,
+      },
+      {
+        src: "/case/groupay/06-manager-complaint-detail.webp",
+        title: "Complaint detail",
+        description: "Timeline, cost estimate and next action.",
+        width: 1600,
+        height: 1111,
+      },
+      {
+        src: "/case/groupay/07-manager-finances.webp",
+        title: "Finances",
+        description: "Cash in, expenses and owner payout concept.",
+        width: 1600,
+        height: 1289,
+      },
+      {
+        src: "/case/groupay/08-manager-billing.webp",
+        title: "Billing",
+        description: "Subscription, usage and invoice concept.",
+        width: 1600,
+        height: 1111,
+      },
+      {
+        src: "/case/groupay/09-manager-settings.webp",
+        title: "Settings",
+        description: "Building details and notification preferences.",
+        width: 1600,
+        height: 1111,
+      },
+    ]}
+  />
+</Section>
+
+<Section id="residents" title="The resident's view">
+  <P>
+    The resident side translates the same financial language into something much
+    simpler: the balance due, when it is due, what was already paid and the next
+    step. It does not need portfolio analytics or administrator controls.
+  </P>
+  <P>
+    The initial product allowed residents to open invoice links without an
+    account. The resident workspace explored how this could grow into an ongoing
+    account, payment history and service-request flow. The request form is
+    structured around a concrete problem rather than a long support form: where
+    it happened, what is wrong, photos and urgency.
+  </P>
+  <ScreenGallery
+    screens={[
+      {
+        src: "/case/groupay/10-resident-home.webp",
+        title: "Resident home",
+        description: "Balance due, upcoming charges and open requests.",
+        width: 1600,
+        height: 1111,
+      },
+      {
+        src: "/case/groupay/11-resident-payments.webp",
+        title: "Payment history",
+        description: "Personal payments and receipt preferences.",
+        width: 1600,
+        height: 1111,
+      },
+      {
+        src: "/case/groupay/12-resident-raise-a-request.webp",
+        title: "Raise a request",
+        description: "Location, description, attachments and urgency.",
+        width: 1600,
+        height: 1111,
+      },
+    ]}
+  />
+</Section>
+
+<Section id="portfolio" title="Managing across buildings">
+  <P>
+    A portfolio manager looks for exceptions, not every individual transaction.
+    The exploratory multi-building dashboard brings collections, occupancy and
+    outstanding requests into a comparable view. The buildings table offers a
+    more granular breakdown, with inline collection indicators to help identify
+    which building needs attention.
+  </P>
+  <P>
+    The approvals concept separates decisions from the activity feed. Requests
+    identify the building, requester, amount and threshold so the reviewer has
+    context before acting. Its purpose is to make oversight a deliberate step
+    without requiring a manager to review every ordinary operation.
+  </P>
+  <ScreenGallery
+    screens={[
+      {
+        src: "/case/groupay/13-super-manager-overview.webp",
+        title: "Portfolio overview",
+        description: "Aggregate collections and buildings needing attention.",
+        width: 1600,
+        height: 1169,
+      },
+      {
+        src: "/case/groupay/14-super-manager-buildings.webp",
+        title: "Buildings",
+        description: "Compare occupancy, collection and open issues.",
+        width: 1600,
+        height: 1111,
+      },
+      {
+        src: "/case/groupay/15-super-manager-approvals.webp",
+        title: "Approvals",
+        description: "Review requests alongside approval rules.",
+        width: 1600,
+        height: 1111,
+      },
+    ]}
+  />
+</Section>
+
+<Section id="admin" title="Platform administration">
+  <P>
+    At platform level the entity changes from a resident or building to a
+    tenant. The tenant directory and the access-by-role matrix make that
+    distinction explicit. The admin overview is about the health of the
+    platform, not a particular society's unpaid charges.
+  </P>
+  <P>
+    The design distinguishes account-level actions from building-level work. For
+    the initial implementation, the platform administrator could create
+    societies and appoint society administrators; a society administrator could
+    work with their own residents and invoices. The expanded admin screens show
+    a proposed direction for more granular management.
+  </P>
+  <ScreenGallery
+    screens={[
+      {
+        src: "/case/groupay/16-admin-overview.webp",
+        title: "Admin overview",
+        description: "Platform metrics, tenants and activity.",
+        width: 1600,
+        height: 1111,
+      },
+      {
+        src: "/case/groupay/17-admin-tenants.webp",
+        title: "Tenant directory",
+        description: "Tenant accounts, plans and building counts.",
+        width: 1600,
+        height: 1111,
+      },
+      {
+        src: "/case/groupay/18-admin-users-and-roles.webp",
+        title: "Users and roles",
+        description: "A visual matrix of access by role.",
+        width: 1600,
+        height: 1111,
+      },
+    ]}
+  />
+</Section>
+
+<Section id="entry" title="The entry points">
+  <P>
+    The concept landing page explains the product through a dashboard preview
+    and its different perspectives rather than presenting a list of disconnected
+    features. The sign-in screen continues that identity with a focused form and
+    a small set of visuals that remind the user what belongs inside.
+  </P>
+  <ScreenGallery
+    screens={[
+      {
+        src: "/case/groupay/19-landing-page.webp",
+        title: "Landing page",
+        description: "Open the full-length original marketing design.",
+        width: 1152,
+        height: 4012,
+      },
+      {
+        src: "/case/groupay/20-sign-in.webp",
+        title: "Sign in",
+        description: "Focused entry screen with product context.",
+        width: 1600,
+        height: 1000,
+      },
+    ]}
+  />
+</Section>
+
+<Section id="limits" title="Scope and tradeoffs">
+  <P>
+    The initial GrouPay implementation included resident and invoice management,
+    manual payment records, society-scoped access and an activity trail. The
+    broader Figma designs show additional workflows, including complaints,
+    portfolios, approval thresholds, subscriptions and online payments. Those
+    were design explorations, not all shipped features.
+  </P>
+  <P>
+    Online payment collection remained disabled. Recording money already
+    received is a different problem from moving money and reconciling a
+    provider's confirmations. I would rather have the interface make that
+    distinction clear than imply a level of automation the implementation does
+    not yet support.
+  </P>
+  <P>
+    The important takeaway from this project was learning to design the product
+    around records, scopes and decisions, not just attractive analytics. I do
+    not have live adoption or time-saving metrics for this project; the case
+    study is a record of the interface and its design rationale.
   </P>
 </Section>

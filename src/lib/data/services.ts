@@ -319,7 +319,7 @@ export const services: Service[] = [
     proofProjects: [
       "Therapy With Kinnari",
       "Medizone Aesthetics",
-      "Strive Consultancy",
+      "Apricus Stratcom",
     ],
     related: [
       "freelance-web-designer-mumbai",
