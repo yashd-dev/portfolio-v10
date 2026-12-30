@@ -1,3 +1,5 @@
+import CaseImage from "./CaseImage";
+
 export interface AnnotateNote {
   title: string;
   body: string;
@@ -25,7 +27,8 @@ export default function Annotate({
       <figure
         className={`case-media my-2 mx-auto${phone ? " case-media--phone" : ""}`}
       >
-        <img
+        <CaseImage
+          caption={caption}
           src={src}
           alt={alt}
           loading="lazy"

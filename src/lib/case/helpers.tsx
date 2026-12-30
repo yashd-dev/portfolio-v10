@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import CaseImage from "./CaseImage";
+
 export { default as JourneyMap } from "./JourneyMap";
 export { default as FlowDiagram } from "./FlowDiagram";
 export { default as Personas } from "./Personas";
@@ -161,7 +163,8 @@ export const Fig = ({
     {video ? (
       <video src={src} autoPlay loop muted playsInline aria-label={alt} />
     ) : (
-      <img
+      <CaseImage
+        caption={caption}
         src={src}
         alt={alt}
         loading="lazy"
@@ -213,17 +216,13 @@ export const Spot = ({
   <figure className="mn-spot relative my-6 grid grid-cols-[1fr_auto_1fr] items-center py-9 max-[720px]:grid-cols-1 max-[720px]:justify-items-center max-[720px]:gap-5 max-[720px]:py-3">
     <div className="mn-spot__phone col-start-2 w-[min(232px,62vw)] translate-y-[18px] opacity-0 transition-[opacity_0.8s_var(--mn-ease),transform_0.9s_var(--mn-ease)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none max-[720px]:col-start-1 [.mn-spot.is-in_&]:translate-y-0 [.mn-spot.is-in_&]:opacity-100">
       {" "}
-      <img
+      <CaseImage
+        caption={`${title}: ${body}`}
         src={src}
         alt={alt}
         loading="lazy"
         decoding="async"
         draggable="false"
-        data-zoom="1"
-        data-cursor="Open"
-        tabIndex={0}
-        role="button"
-        aria-label={`Open larger: ${alt}`}
         className="block h-auto w-full cursor-zoom-in [transition:transform_0.4s_var(--mn-ease),filter_0.3s_ease] hover:[transform:scale(1.015)]"
       />
     </div>
@@ -251,17 +250,13 @@ export const Pair = ({
     {items.map((it) => (
       <figure className="mn-pair__item m-0 flex-[0_1_196px]" key={it.src}>
         {" "}
-        <img
+        <CaseImage
+          caption={it.caption}
           src={it.src}
           alt={it.alt}
           loading="lazy"
           decoding="async"
           draggable="false"
-          data-zoom="1"
-          data-cursor="Open"
-          tabIndex={0}
-          role="button"
-          aria-label={`Open larger: ${it.alt}`}
           className="block h-auto w-full cursor-zoom-in rounded-2xl [transition:transform_0.4s_var(--mn-ease),filter_0.3s_ease] hover:[transform:scale(1.015)]"
         />
         <figcaption className="mt-[14px] text-center text-[12.5px] leading-[1.5]">

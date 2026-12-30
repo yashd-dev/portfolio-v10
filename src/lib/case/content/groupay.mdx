@@ -23,7 +23,6 @@ export const meta = {
     { id: "residents", label: "Residents" },
     { id: "portfolio", label: "Portfolio managers" },
     { id: "admin", label: "Platform administration" },
-    { id: "entry", label: "Entry points" },
     { id: "limits", label: "Scope & tradeoffs" },
   ],
   next: { href: "/work/actually-fair", title: "Actually Fair" },
@@ -31,8 +30,10 @@ export const meta = {
 
 <Section id="overview" title="Overview">
   <Lead>
-    When you're responsible for a building's finances, you need to know not just
-    how much money has come in, but whose payment it was.
+    I approached GrouPay as a problem of accountability before treating it as a
+    dashboard problem. When someone is responsible for a building's finances,
+    the total collected is only useful if they can trace it back to the
+    individual payments.
   </Lead>
   <P>
     GrouPay brings resident records, invoices, recorded payments and activity
@@ -42,26 +43,27 @@ export const meta = {
     accounting model.
   </P>
   <P>
-    Made with{" "}
-    <a
-      href="https://jkartik.in/projects/groupay/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      jkartik
-    </a>
-    , who worked on the backend.
+    {
+      <>
+        Made with{" "}
+        <a
+          href="https://jkartik.in/projects/groupay/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          jkartik
+        </a>
+        , who worked on the backend.
+      </>
+    }
   </P>
   <Callout title="About the designs">
-    The original interface exploration used the working name Hearth. The twenty
-    screen designs below use illustrative data and include ideas beyond the
-    initial GrouPay implementation. They are not screenshots of live financial
-    records or a claim of features in production. Open any screen to inspect it
-    at a larger size.
+    The screens use illustrative data and include workflows explored beyond the
+    initial implementation. Select any screen to inspect it at a larger size.
   </Callout>
   <Metrics
     items={[
-      { value: "20", label: "Original interface screens" },
+      { value: "18", label: "Original interface screens" },
       { value: "4", label: "Role-specific design perspectives" },
     ]}
   />
@@ -80,11 +82,14 @@ export const meta = {
     happened.
   </Pullquote>
   <P>
-    The design starts from that distinction. An aggregate collection trend is
-    useful for spotting a change, but it is not a substitute for the payment
-    table underneath. A manager should be able to move from an overdue total to
-    a specific resident and then understand the record without opening a
-    different tool.
+    That distinction became my organizing principle. I kept the overview
+    deliberately small, because collection trends are useful for noticing a
+    problem but not for answering a resident's question. The payment table and
+    resident profile carry the precise record underneath. I wanted the manager
+    to be able to move from an overdue total to a named account, inspect what
+    happened, and understand what requires attention. A more visually elaborate
+    dashboard could have been attractive, but it would still need to resolve
+    that ordinary task.
   </P>
 </Section>
 
@@ -375,33 +380,6 @@ export const meta = {
   />
 </Section>
 
-<Section id="entry" title="The entry points">
-  <P>
-    The concept landing page explains the product through a dashboard preview
-    and its different perspectives rather than presenting a list of disconnected
-    features. The sign-in screen continues that identity with a focused form and
-    a small set of visuals that remind the user what belongs inside.
-  </P>
-  <ScreenGallery
-    screens={[
-      {
-        src: "/case/groupay/19-landing-page.webp",
-        title: "Landing page",
-        description: "Open the full-length original marketing design.",
-        width: 1152,
-        height: 4012,
-      },
-      {
-        src: "/case/groupay/20-sign-in.webp",
-        title: "Sign in",
-        description: "Focused entry screen with product context.",
-        width: 1600,
-        height: 1000,
-      },
-    ]}
-  />
-</Section>
-
 <Section id="limits" title="Scope and tradeoffs">
   <P>
     The initial GrouPay implementation included resident and invoice management,
@@ -418,9 +396,19 @@ export const meta = {
     not yet support.
   </P>
   <P>
-    The important takeaway from this project was learning to design the product
-    around records, scopes and decisions, not just attractive analytics. I do
-    not have live adoption or time-saving metrics for this project; the case
-    study is a record of the interface and its design rationale.
+    My biggest learning was that trust in a financial workspace depends as much
+    on finding and explaining individual records as it does on the quality of
+    the visual overview. The role-specific UI was useful only if it reflected
+    the real access rules and underlying states.
+  </P>
+  <Subhead>What I would evaluate next</Subhead>
+  <P>
+    I would test three realistic tasks with society managers: locate an overdue
+    account, record a received payment, and explain the change using its
+    activity history. I would compare completion time, errors and the ability to
+    find the underlying record. I would also check that a manager cannot access
+    another society's data and that residents can understand their invoice
+    without an account. These are proposed evaluation tasks, not measured
+    results; I do not have live adoption or time-saving metrics.
   </P>
 </Section>

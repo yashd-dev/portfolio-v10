@@ -31,7 +31,9 @@
 </svelte:head>
 
 {#if mod}
-	<CaseIsland content={mod.default} meta={mod.meta} html={data.html} />
+	{#key page.params.slug}
+		<CaseIsland content={mod.default} meta={mod.meta} html={data.html} />
+	{/key}
 {:else}
 	<main class="mx-auto max-w-3xl px-6 pt-[320px]">
 		<h1 class="text-2xl font-medium tracking-tight text-ink">Case study not found</h1>

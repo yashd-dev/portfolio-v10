@@ -1,5 +1,8 @@
 import type { ComponentType } from "react";
+import { useRef } from "react";
 
+import CaseImage from "./CaseImage";
+import CaseImageViewer from "./CaseImageViewer";
 import CaseReveal from "./CaseReveal";
 import CaseSidebar from "./CaseSidebar";
 import * as blocks from "./helpers";
@@ -28,11 +31,15 @@ export default function CaseStudy({
   meta: CaseMeta;
   content: ComponentType<{ components?: typeof blocks }>;
 }) {
+  const regionRef = useRef<HTMLElement>(null);
   return (
     <div className="mn-page mn-case devatri-case devatri-case--domis devatri-case--yash relative isolate min-h-screen antialiased [--case-accent-deep:#1e5ee8] [--case-accent-glow:#2e74ff21] [--case-accent-line:#2e74ff59] [--case-accent-text:#2667ff] [--case-accent-tint:#2e74ff14] [--case-accent-wash-2:#fff1e9] [--case-accent-wash:#fff] [--case-accent:#2e74ff] [--mn-ease:cubic-bezier(0.22,1,0.36,1)] [--mn-sans:Geist,system-ui,-apple-system,'Segoe_UI',sans-serif] [&_:focus-visible]:rounded-[6px] [&_:focus-visible]:[outline:2px_solid_var(--mn-accent)] [&_:focus-visible]:outline-offset-[3px]">
       <CaseSidebar sections={meta.sections} />
 
-      <main className="case-domis-main mx-auto w-full max-w-[680px] overflow-visible px-5 pt-24 pb-8 text-left max-[1023px]:pt-24 lg:px-6 lg:pt-28 lg:pb-10">
+      <main
+        ref={regionRef}
+        className="case-domis-main mx-auto w-full max-w-[680px] overflow-visible px-5 pt-24 pb-8 text-left max-[1023px]:pt-24 lg:px-6 lg:pt-28 lg:pb-10"
+      >
         <section id="intro" className="case-domis-intro scroll-mt-28">
           <h1 className="case-domis-intro__title case-reveal overflow-hidden text-[30px] leading-[1.2] font-medium delay-[50ms] [transition:opacity_0.8s_var(--mn-ease),transform_0.8s_var(--mn-ease)] motion-reduce:[transform:none] motion-reduce:transition-none motion-reduce:delay-0 max-lg:[transform:none] max-lg:transition-none max-lg:delay-0 sm:text-[36px] [@media(hover:none)]:[transform:none] [@media(hover:none)]:transition-none [@media(hover:none)]:delay-0">
             <span className="case-rise block [transform:translateY(110%)] [transition:transform_0.9s_var(--mn-ease)] motion-reduce:[transform:none] motion-reduce:transition-none max-lg:[transform:none] max-lg:transition-none [.case-reveal.is-visible_&]:[transform:translate(0)] [@media(hover:none)]:[transform:none] [@media(hover:none)]:transition-none">
@@ -94,7 +101,8 @@ export default function CaseStudy({
             ))}
           </div>
           <figure className="case-media case-media--natural case-domis-hero mt-8! mb-0 overflow-hidden rounded-2xl">
-            <img
+            <CaseImage
+              caption={meta.heroCaption}
               src={meta.hero}
               alt={meta.heroAlt}
               className="mx-auto block h-auto w-full max-w-full object-contain"
@@ -171,6 +179,7 @@ export default function CaseStudy({
         </footer>
       </main>
 
+      <CaseImageViewer regionRef={regionRef} />
       <CaseReveal />
     </div>
   );
