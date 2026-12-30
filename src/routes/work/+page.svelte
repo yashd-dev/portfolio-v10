@@ -11,7 +11,7 @@
 	<title>Work - Yash Deshpande</title>
 	<meta
 		name="description"
-		content="Selected projects by Yash Deshpande: storefronts, therapy and healthcare sites, and consultancy pages, each designed, built and still maintained."
+		content="Selected projects by Yash Deshpande: storefronts, healthcare websites, consultancy pages and software dashboards."
 	/>
 </svelte:head>
 
@@ -25,11 +25,10 @@
 <main class="relative mx-auto w-full max-w-6xl px-5 pt-[320px] pb-10 max-sm:pt-[236px]">
 	<header class="max-w-[600px]">
 		<h1 class="{REVEAL} text-[16px] leading-normal font-medium">
-			Every project here is live, and still looked after.
+			Selected projects, from storefronts to software.
 		</h1>
 		<p class="{REVEAL} text-soft" style="--d: 80ms">
-			Storefronts, therapy and healthcare sites, and consultancy pages - designed, built and
-			maintained by me, end to end.
+			A collection of websites and software interfaces I have designed and built.
 		</p>
 		<p class="{REVEAL} mt-3 text-[12px] tracking-[0.02em] text-faint" style="--d: 120ms">
 			{String(projects.length).padStart(2, '0')} projects
@@ -60,7 +59,7 @@
 								sizes="(max-width: 1023px) 86vw, 650px"
 								width={p.imageW}
 								height={p.imageH}
-								alt="{p.name} homepage"
+								alt={p.imageAlt ?? `${p.name} homepage`}
 								loading="lazy"
 								decoding="async"
 								class="h-full {p.fit === 'full' ? 'w-auto' : 'w-full object-cover'} rounded-lg shadow-[0_10px_28px_rgba(0,0,0,0.22)] ring-1 ring-black/10 transition-transform duration-700 ease-(--ease-mn) group-hover:scale-[1.012]"
@@ -111,29 +110,31 @@
 								>
 							</a>
 						{/if}
-						<a
-							class="group inline-flex items-center gap-1.5 text-[14px] font-medium transition-colors duration-200 hover:text-accent {p.caseStudy
-								? 'text-muted'
-								: 'text-ink'}"
-							href={p.link}
-							target="_blank"
-							rel="noopener noreferrer"
-							data-cursor={p.cta}
-						>
-							{p.cta}
-							<svg
-								class="transition-transform duration-300 ease-(--ease-mn) group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-								width="13"
-								height="13"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg
+						{#if p.link}
+							<a
+								class="group inline-flex items-center gap-1.5 text-[14px] font-medium transition-colors duration-200 hover:text-accent {p.caseStudy
+									? 'text-muted'
+									: 'text-ink'}"
+								href={p.link}
+								target="_blank"
+								rel="noopener noreferrer"
+								data-cursor={p.cta}
 							>
-						</a>
+								{p.cta}
+								<svg
+									class="transition-transform duration-300 ease-(--ease-mn) group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+									width="13"
+									height="13"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg
+								>
+							</a>
+						{/if}
 					</div>
 				</div>
 			</article>

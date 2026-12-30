@@ -337,7 +337,7 @@
 							sizes="(max-width: 1023px) 86vw, 650px"
 							width={p.imageW}
 							height={p.imageH}
-							alt="{p.name} homepage"
+							alt={p.imageAlt ?? `${p.name} homepage`}
 							loading="lazy"
 							decoding="async"
 							class="h-full {p.fit === 'full' ? 'w-auto' : 'w-full object-cover'} rounded-lg shadow-[0_10px_28px_rgba(0,0,0,0.22)] ring-1 ring-black/10 transition-transform duration-700 ease-(--ease-mn) group-hover:scale-[1.012]"
@@ -373,27 +373,29 @@
 							data-cursor="Case study">Case Study</a
 						>
 					{/if}
-					<a
-						class="group relative z-10 inline-flex items-center gap-1.5 text-[14px] text-muted underline underline-offset-4 transition-colors duration-200 hover:text-ink"
-						href={p.link}
-						target="_blank"
-						rel="noopener noreferrer"
-						data-cursor={p.cta}
-					>
-						{p.cta}
-						<svg
-							class="transition-transform duration-300 ease-(--ease-mn) group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-							width="13"
-							height="13"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg
+					{#if p.link}
+						<a
+							class="group relative z-10 inline-flex items-center gap-1.5 text-[14px] text-muted underline underline-offset-4 transition-colors duration-200 hover:text-ink"
+							href={p.link}
+							target="_blank"
+							rel="noopener noreferrer"
+							data-cursor={p.cta}
 						>
-					</a>
+							{p.cta}
+							<svg
+								class="transition-transform duration-300 ease-(--ease-mn) group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+								width="13"
+								height="13"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg
+							>
+						</a>
+					{/if}
 				</div>
 			</div>
 			<a
@@ -453,27 +455,29 @@
 										data-cursor="Case study">Case Study</a
 									>
 								{/if}
-								<a
-									class="group/link inline-flex items-center gap-1.5 text-[14px] text-muted underline underline-offset-4 transition-colors duration-200 hover:text-ink"
-									href={projects[activeWork].link}
-									target="_blank"
-									rel="noopener noreferrer"
-									data-cursor={projects[activeWork].cta}
-								>
-									{projects[activeWork].cta}
-									<svg
-										class="transition-transform duration-300 ease-(--ease-mn) group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-										width="13"
-										height="13"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="2"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg
+								{#if projects[activeWork].link}
+									<a
+										class="group/link inline-flex items-center gap-1.5 text-[14px] text-muted underline underline-offset-4 transition-colors duration-200 hover:text-ink"
+										href={projects[activeWork].link}
+										target="_blank"
+										rel="noopener noreferrer"
+										data-cursor={projects[activeWork].cta}
 									>
-								</a>
+										{projects[activeWork].cta}
+										<svg
+											class="transition-transform duration-300 ease-(--ease-mn) group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+											width="13"
+											height="13"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg
+										>
+									</a>
+								{/if}
 							</div>
 						</div>
 					</div>
@@ -501,7 +505,7 @@
 									sizes="(max-width: 1023px) 86vw, 650px"
 									width={p.imageW}
 									height={p.imageH}
-									alt="{p.name} homepage"
+									alt={p.imageAlt ?? `${p.name} homepage`}
 									loading="lazy"
 									decoding="async"
 									class="h-full {p.fit === 'full' ? 'w-auto' : 'w-full object-cover'} rounded-lg shadow-[0_10px_28px_rgba(0,0,0,0.22)] ring-1 ring-black/10 transition-transform duration-700 ease-(--ease-mn) group-hover:scale-[1.012]"

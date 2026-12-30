@@ -76,6 +76,21 @@ export const projects = [
     meta: "Next.js, Tailwind, Vercel",
     name: "Strive Consultancy",
   },
+  {
+    caseStudy: "/work/groupay",
+    description:
+      "A billing dashboard for housing societies, bringing residents, invoices and payment records into one workspace.",
+    dither: "/work/dither-blue.webp",
+    fit: "full",
+    image: "/work/groupay-dashboard.webp",
+    imageAlt: "GrouPay society manager dashboard design",
+    imageH: 972,
+    imageLg: "/work/groupay-dashboard-1400.webp",
+    imageSm: "/work/groupay-dashboard-700.webp",
+    imageW: 1400,
+    meta: "Figma, TypeScript, Next.js",
+    name: "GrouPay",
+  },
 ];
 
 export const experience = [

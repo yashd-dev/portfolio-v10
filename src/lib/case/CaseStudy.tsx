@@ -11,8 +11,8 @@ export interface CaseMeta {
   role: string;
   timeline: string;
   stack: string;
-  live: string;
-  liveLabel: string;
+  live?: string;
+  liveLabel?: string;
   tags: string[];
   hero: string;
   heroAlt: string;
@@ -44,17 +44,19 @@ export default function CaseStudy({
               {meta.subtitle}
             </span>
           </p>
-          <div className="case-domis-intro__actions case-reveal mt-6 flex [transform:translateY(16px)] flex-wrap gap-2 opacity-0 delay-[0.21s] [transition:opacity_0.8s_var(--mn-ease),transform_0.8s_var(--mn-ease)] motion-reduce:[transform:none] motion-reduce:transition-none motion-reduce:delay-0 max-lg:[transform:none] max-lg:transition-none max-lg:delay-0 [&.is-visible]:[transform:translate(0)] [&.is-visible]:opacity-100 [@media(hover:none)]:[transform:none] [@media(hover:none)]:transition-none [@media(hover:none)]:delay-0">
-            <a
-              className="case-domis-store-link bg-accent inline-flex items-center justify-center rounded-[999px] px-4 py-[9px] text-[13px] font-medium text-white no-underline shadow-[inset_0_0_0_1px_#ffffff55] transition-[transform_0.35s_var(--mn-ease),opacity_0.2s_ease] hover:-translate-y-px hover:opacity-[0.88] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#111]"
-              href={meta.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="Visit ↗"
-            >
-              Visit {meta.liveLabel}
-            </a>
-          </div>
+          {meta.live && (
+            <div className="case-domis-intro__actions case-reveal mt-6 flex [transform:translateY(16px)] flex-wrap gap-2 opacity-0 delay-[0.21s] [transition:opacity_0.8s_var(--mn-ease),transform_0.8s_var(--mn-ease)] motion-reduce:[transform:none] motion-reduce:transition-none motion-reduce:delay-0 max-lg:[transform:none] max-lg:transition-none max-lg:delay-0 [&.is-visible]:[transform:translate(0)] [&.is-visible]:opacity-100 [@media(hover:none)]:[transform:none] [@media(hover:none)]:transition-none [@media(hover:none)]:delay-0">
+              <a
+                className="case-domis-store-link bg-accent inline-flex items-center justify-center rounded-[999px] px-4 py-[9px] text-[13px] font-medium text-white no-underline shadow-[inset_0_0_0_1px_#ffffff55] transition-[transform_0.35s_var(--mn-ease),opacity_0.2s_ease] hover:-translate-y-px hover:opacity-[0.88] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#111]"
+                href={meta.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="Visit ↗"
+              >
+                Visit {meta.liveLabel}
+              </a>
+            </div>
+          )}
           <dl className="case-domis-meta case-reveal mt-6 grid [transform:translateY(16px)] grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-x-8 gap-y-5 [border-top-style:none] pt-0 text-left opacity-0 delay-[0.29s] [transition:opacity_0.8s_var(--mn-ease),transform_0.8s_var(--mn-ease)] motion-reduce:[transform:none] motion-reduce:transition-none motion-reduce:delay-0 max-lg:[transform:none] max-lg:transition-none max-lg:delay-0 [&.is-visible]:[transform:translate(0)] [&.is-visible]:opacity-100 [@media(hover:none)]:[transform:none] [@media(hover:none)]:transition-none [@media(hover:none)]:delay-0">
             <div className="case-domis-meta__item">
               <dt className="text-soft text-[12px] font-normal tracking-[0.02em]">
