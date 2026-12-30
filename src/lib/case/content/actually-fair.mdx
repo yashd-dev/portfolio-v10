@@ -42,8 +42,8 @@ export const meta = {
 
 <Section id="overview" title="Overview">
   <Lead>
-    Actually Fair is a shopping site built around one idea: the price you see
-    should make sense.
+    My challenge as technical lead was to turn Actually Fair's promise of
+    transparent pricing into something a shopper could verify on every screen.
   </Lead>
   <P>
     The store sells across athleisure, backpacks and travel gear, sunglasses,
@@ -285,20 +285,23 @@ export const meta = {
 <Section id="decisions" title="Key decisions">
   <Subhead>Headless over a theme</Subhead>
   <P>
-    The store moved off the stock Shopify theme to a headless Next.js and
-    Tailwind build. Shopify still owns products, cart and checkout; everything
-    the shopper sees is ours to design. The tradeoff is real, a theme is free
-    and headless is work, but the brand lives in the details of how prices and
-    products are presented, and those details were exactly what the theme would
-    not give up.
+    I chose a headless Next.js and Tailwind storefront rather than extending the
+    stock theme. The point was not to replace Shopify: I kept its product, cart
+    and checkout infrastructure because rebuilding those foundations would add
+    risk without making the prices any easier to understand. I wanted control
+    over the customer-facing components, where the brand's promise actually had
+    to hold up. That meant accepting more engineering and maintenance in
+    exchange for being able to design the presentation around the business.
   </P>
   <Subhead>Transparency as a component rule</Subhead>
   <P>
-    Fair pricing is enforced at the component level, not the copy level. Every
-    product card shows the selling price next to the reference price with the
-    percentage off, and the product page and cart repeat the same math in the
-    same shape. It is a rule about what components must render, which is the
-    only way a promise survives every screen.
+    I treated the price as structured product information rather than a
+    promotional graphic. The card introduces the selling price, reference price
+    and percentage; the product detail and cart repeat the information in the
+    same shape. This was deliberately less expressive than designing a different
+    treatment for each page. I preferred a shopper being able to recognize the
+    same calculation immediately, even when moving from a six-category catalog
+    into the checkout flow.
   </P>
   <Subhead>Own the services where Shopify stops</Subhead>
   <P>
@@ -636,13 +639,29 @@ export const meta = {
 
 <Section id="takeaway" title="Takeaway">
   <P>
-    The interesting constraint was that "fair" is a design requirement, not a
-    marketing one. Every surface, from the product card to the checkout, has to
-    hold the same promise or the brand falls apart. Most of the work was not
-    making the claim louder, but making it survive contact with every screen.
+    This project taught me that a design decision can be a data and engineering
+    decision at the same time. The visual system can only communicate fair
+    pricing if the calculation and underlying information stay consistent. I
+    would rather make that invariant part of the component than rely on somebody
+    remembering to enforce it on each new page.
+  </P>
+  <Subhead>What I would evaluate next</Subhead>
+  <P>
+    I would test whether shoppers can explain a product's price and compare two
+    products without hesitation, then look at product-to-cart and
+    cart-to-checkout progression by device and acquisition channel. That would
+    help distinguish changes in the product experience from differences in
+    acquisition. I do not have a controlled comparison for that attribution.
   </P>
   <P>
-    Need a custom Shopify storefront? See{" "}
-    <a href="/services/shopify-developer-mumbai">Shopify developer in Mumbai</a>
+    {
+      <>
+        Need a custom Shopify storefront? See{" "}
+        <a href="/services/shopify-developer-mumbai">
+          Shopify developer in Mumbai
+        </a>
+        .
+      </>
+    }
   </P>
 </Section>
