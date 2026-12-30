@@ -195,16 +195,24 @@ export const services: Service[] = [
         ],
         title: "Shopify",
       },
-      faqGroup("Cost and scope", [
-        "How much does a website cost?",
-        "How do payments work?",
-        "What about maintenance or changes later?",
-      ]),
+      {
+        items: [
+          {
+            answer:
+              "Custom Shopify storefronts are quoted above ₹90,000. The final build fee depends on the design, catalog complexity, features and integrations. Shopify's subscription, paid apps and hosting are separate.",
+            question: "How much does a custom Shopify store cost?",
+          },
+          pickFaq("How do payments work?"),
+          pickFaq("What about maintenance or changes later?"),
+        ],
+        title: "Cost and scope",
+      },
     ],
     indexNote: "Custom storefronts with Shopify underneath.",
     intro: [
       "I build custom Shopify storefronts where Shopify owns products, cart and checkout, and everything your customer sees is designed and built for your brand. I'd steer any new store this way from day one: a theme makes you bend to Shopify's rules, a custom storefront bends to your business.",
       "I also handle the parts around the store: setup, checkout, payment gateways, cash on delivery and a CMS you can edit yourself. Already on Shopify and sick of fighting a design someone else built? We can rebuild the front and keep your store running underneath.",
+      "Budget ₹90,000+ for a custom Shopify storefront. The final quote depends on the design, catalog complexity and integrations.",
     ],
     markFill: "#8ed3a4",
     mumbai: true,

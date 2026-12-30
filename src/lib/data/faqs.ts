@@ -38,7 +38,7 @@ export const faqGroups: FAQGroup[] = [
     items: [
       {
         answer:
-          "Website projects start at ₹60,000. Every business needs something different, so the final quote depends on the pages, design direction, content, features, ecommerce needs, CMS setup, hosting, integrations, and how involved the build needs to be.",
+          "Website projects start at ₹60,000, while custom Shopify storefronts are quoted above ₹90,000. Every business needs something different, so the final quote depends on the pages, design direction, content, features, ecommerce needs, CMS setup, hosting, integrations, and how involved the build needs to be.",
         question: "How much does a website cost?",
       },
       {
